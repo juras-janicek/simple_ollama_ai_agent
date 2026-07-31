@@ -1,5 +1,6 @@
 
 import httpx
+import json
 
 
 class OllamaClient:
@@ -12,7 +13,6 @@ class OllamaClient:
                     prompt: str,
                     schema: dict | None = None,
                 ):
-        
         async with httpx.AsyncClient(timeout=self.timeout) as client:
             response = await client.post(
                 self.url,
@@ -29,10 +29,8 @@ class OllamaClient:
 
                 },
             )
-
-
         response.raise_for_status()
 
         data = response.json()
-        return data["message"]["content"]
+        return json.loads(data["message"]["content"])
 

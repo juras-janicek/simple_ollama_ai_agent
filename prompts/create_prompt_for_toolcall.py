@@ -1,7 +1,7 @@
 from tool_registry import TOOLS
 
 
-def create_prompt(user_prompt: str) -> str:
+def create_prompt_for_toolcall(user_prompt: str) -> str:
     tool_descriptions = []
 
     for name, tool in TOOLS.items():
