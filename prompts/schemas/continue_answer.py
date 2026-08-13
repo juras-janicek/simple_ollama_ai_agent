@@ -1,9 +1,9 @@
-ANSWER_SCHEMA = {
+CONTINUE_ANSWER_SCHEMA = {
     "type": "object",
     "properties": {
         "response": {
             "type": "string",
-            "description": "Final response shown to the user."
+            "description": "One part of a responce need to do the others."
         }
     },
     "required": ["response"],
